@@ -23,9 +23,9 @@ export type BridgeResponse =
 export type ToastVariant = 'success' | 'error';
 
 /** Kimlik istemeyen panel sayfaları. */
-export type PanelListResource = 'orders' | 'products' | 'apps';
+export type PanelListResource = 'orders' | 'products' | 'apps' | 'marketing_report';
 /** Kimlikle açılan panel sayfaları; kimlik `^[A-Za-z0-9_-]{1,64}$` olmalı. */
-export type PanelDetailResource = 'order' | 'product';
+export type PanelDetailResource = 'order' | 'product' | 'ad_platform';
 export type PanelResource = PanelListResource | PanelDetailResource;
 
 /**

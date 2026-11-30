@@ -123,6 +123,8 @@ Panelde başka bir sayfaya geçer (uygulama kapanır).
 | `products` | — | Ürün listesi |
 | `product` | gerekli | Ürün düzenleme |
 | `apps` | — | Uygulamalarım |
+| `marketing_report` | — | Pazarlama Performansı raporu |
+| `ad_platform` | `google`, `meta` | Pazarlama › Reklam Platformları sayfası |
 
 Kimlik `^[A-Za-z0-9_-]{1,64}$` kalıbına uymalı; bilinmeyen kaynak ya da geçersiz kimlik `invalid_route` döner.
 
