@@ -266,6 +266,15 @@ test('billing.selectPlan plan seçimini açar', async () => {
   app.destroy();
 });
 
+test('layout.set tam genişlik ister', async () => {
+  const { sent } = setup({ handler: () => ({ ok: true, payload: {} }) });
+  const app = createApp();
+  assert.equal(await app.layout.set({ fullWidth: true }), undefined);
+  assert.equal(sent[0].message.type, 'layout.set');
+  assert.deepEqual(sent[0].message.payload, { fullWidth: true });
+  app.destroy();
+});
+
 test('destroy bekleyen istekleri reddeder', async () => {
   setup({ handler: () => undefined });
   const app = createApp();

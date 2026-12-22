@@ -182,6 +182,13 @@ export interface App {
      */
     selectPlan(options?: RequestOptions): Promise<void>;
   };
+  layout: {
+    /**
+     * Uygulama sayfasını panelin tam genişliğine açar ya da varsayılan dar düzene döndürür (varsayılan kapalı).
+     * iframe her yeniden yüklendiğinde sıfırlanır. Eski panellerde ve modalda `unsupported_type`.
+     */
+    set(options: { fullWidth: boolean } & RequestOptions): Promise<void>;
+  };
   /** Panelin seçicisini açar. Varsayılan olarak zaman aşımı yoktur. */
   pickResource(options: PickOptions): Promise<PickResult>;
   /** Panelin dosya yöneticisini açar, seçilen görselin adresini döner. Varsayılan olarak zaman aşımı yoktur. */
@@ -427,6 +434,12 @@ export function createApp(options: AppOptions = {}): App {
       },
       selectPlan(requestOptions = {}) {
         return empty('billing.selectPlan', {}, requestOptions);
+      },
+    },
+
+    layout: {
+      set({ fullWidth, ...requestOptions }) {
+        return empty('layout.set', { fullWidth: fullWidth === true }, requestOptions);
       },
     },
 
