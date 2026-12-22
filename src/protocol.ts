@@ -68,6 +68,7 @@ export interface RequestPayloads {
   'resource.pick': { type: PickableResource; multiple?: boolean };
   'files.pick': { accept?: PickableFileExtension[] };
   'size.set': { height: number };
+  'layout.set': { fullWidth: boolean };
   'nav.set': { items: NavItem[] };
   'modal.close': { refresh?: boolean };
   'billing.confirm': { id: string };
@@ -86,6 +87,7 @@ export interface ResponsePayloads {
   'resource.pick': { ids: Array<string | number>; cancelled?: boolean };
   'files.pick': { url: string | null; previewUrl?: string | null; cancelled?: boolean };
   'size.set': Record<string, never>;
+  'layout.set': Record<string, never>;
   'nav.set': Record<string, never>;
   'modal.close': Record<string, never>;
   'billing.confirm': { status: ChargeStatus };

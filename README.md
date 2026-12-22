@@ -9,13 +9,13 @@ npm install @tekrom/tsoft-app-gate
 Paketleyici kullanmıyorsanız tarayıcı derlemesini `<script>` ile yükleyin; aynı API `TSoftAppGate` global'i altında gelir:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@tekrom/tsoft-app-gate@0.9/dist/tsoft-app-gate.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tekrom/tsoft-app-gate@0.10/dist/tsoft-app-gate.min.js"></script>
 <script>
   const app = TSoftAppGate.createApp();
 </script>
 ```
 
-Sürümü sabitleyin (`@0.9` ya da tam sürüm); üretimde dosyayı kendi sunucunuzdan sunmak da mümkündür.
+Sürümü sabitleyin (`@0.10` ya da tam sürüm); üretimde dosyayı kendi sunucunuzdan sunmak da mümkündür.
 
 ## Hızlı başlangıç
 
@@ -56,6 +56,9 @@ await app.nav.set([
 ]);
 
 const stop = app.autoResize();
+
+// Geniş tablo ya da ızgara ekranları için; varsayılan kapalıdır.
+await app.layout.set({ fullWidth: true }).catch(() => {});
 
 // Tek seferlik ücret: sunucunuz Admin API ile ücreti oluşturur, kimliği buraya verir.
 const { status } = await app.billing.confirm({ id: chargeId });
@@ -250,6 +253,14 @@ upgradeButton.onclick = () => app.billing.selectPlan();
 
 `autoResize` `ResizeObserver` ile `target` öğesini (varsayılan `document.body`) izler, boy değiştikçe kare başına en fazla bir kez bildirir. Dönen fonksiyon izlemeyi durdurur. `html, body { height: 100% }` gibi kurallar ölçümü görünür alana kilitler; otomatik yükseklik kullanırken bunlardan kaçının.
 
+### `layout.set({ fullWidth })`
+
+Uygulama sayfası varsayılan olarak panelin ortalanmış dar düzenindedir. `fullWidth: true` sayfayı tam genişliğe açar, `false` geri döndürür. iframe yeniden yüklenince (ör. alt menü bağlantısı) ayar sıfırlanır; her açılışta yeniden isteyin. Eski panellerde ve modalda `unsupported_type` döner, uygulama dar düzende çalışmaya devam etmelidir.
+
+```ts
+await app.layout.set({ fullWidth: true }).catch(() => {});
+```
+
 ### `request(type, payload, { timeout? })`
 
 Ham istek. Pakette henüz sarmalayıcısı olmayan bir mesaj tipini göndermek için kullanılır.
@@ -327,6 +338,7 @@ Kurallar:
 | `save-bar.show` | `{ message? }` | `{ action }` | `invalid_payload`, `unsupported_type` (modalda) |
 | `save-bar.hide` | `{}` | `{}` | `unsupported_type` (modalda) |
 | `size.set` | `{ height }` | `{}` | `invalid_payload` |
+| `layout.set` | `{ fullWidth }` | `{}` | `invalid_payload`, `unsupported_type` (modalda ve eski panelde) |
 | `nav.set` | `{ items: [{ label, path }] }` | `{}` | `invalid_payload` |
 | `modal.close` | `{ refresh? }` | `{}` | `unsupported_type` (tam sayfada) |
 | `billing.confirm` | `{ id }` | `{ status }` | `invalid_payload`, `charge_not_found`, `internal_error` |
