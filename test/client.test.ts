@@ -99,6 +99,26 @@ test('URL\'deki geçerli token önbellekten döner, süresi yakınsa yenilenir',
   expiring.destroy();
 });
 
+test('bilgisayar saati geriyken URL token\'ı ömrü dolunca yenilenir', async (t) => {
+  const opened = performance.timeOrigin;
+  const serverNow = Math.floor(opened / 1000) + 300;
+  const token = jwt(serverNow + 60, { iat: serverNow });
+  const { sent } = setup({ search: `?session=${token}`, handler: () => ({ ok: true, payload: { token: 'yeni', expires_in: 60, scopes: [] } }) });
+  const now = t.mock.method(Date, 'now', () => opened + 10_000);
+  const app = createApp();
+  assert.equal(await app.getSessionToken(), token);
+  assert.equal(sent.length, 0);
+
+  now.mock.mockImplementation(() => opened + 50_000);
+  assert.equal(await app.getSessionToken(), 'yeni');
+  assert.equal(sent.length, 1);
+
+  now.mock.mockImplementation(() => opened + 80_000);
+  assert.equal(await app.getSessionToken(), 'yeni');
+  assert.equal(sent.length, 1);
+  app.destroy();
+});
+
 test('pickFile seçilen görselin yolunu ve önizleme adresini döner, iptal cancelled olur', async () => {
   const replies = [
     { url: 'Data/Images/banner.webp', previewUrl: 'https://magaza.test/Data/Images/banner.webp' },

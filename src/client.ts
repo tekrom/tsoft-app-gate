@@ -250,6 +250,12 @@ function isFresh(session: SessionToken | null): session is SessionToken {
   return session !== null && session.expiresAt - REFRESH_MARGIN > Date.now();
 }
 
+// `exp` sunucu saatidir; bilgisayar saati geriyse süresi dolmuş token geçerli görünür. Bu yüzden ömür sayfanın açılışından da sayılır.
+function urlTokenExpiry({ exp, iat }: SessionClaims): number {
+  const serverExpiry = exp * 1000;
+  return typeof iat === 'number' ? Math.min(serverExpiry, performance.timeOrigin + (exp - iat) * 1000) : serverExpiry;
+}
+
 export function createApp(options: AppOptions = {}): App {
   if (!isEmbedded()) {
     throw new AppBridgeError('not_embedded', 'T-Soft App Bridge: uygulama panel iframe\'i içinde açılmamış');
@@ -273,7 +279,7 @@ export function createApp(options: AppOptions = {}): App {
   if (urlToken) {
     const claims = decodeSessionToken(urlToken);
     if (claims) {
-      session = { token: urlToken, claims, expiresAt: claims.exp * 1000, scopes: null };
+      session = { token: urlToken, claims, expiresAt: urlTokenExpiry(claims), scopes: null };
     }
   }
 
