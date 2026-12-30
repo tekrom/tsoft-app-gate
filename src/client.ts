@@ -189,6 +189,13 @@ export interface App {
      */
     set(options: { fullWidth: boolean } & RequestOptions): Promise<void>;
   };
+  nova: {
+    /**
+     * Paneldeki Nova sohbetini açar ve soruyu giriş kutusuna yazar; göndermez, kullanıcı isterse değiştirip gönderir.
+     * Soru en fazla 500 karakter. Eski panellerde, modalda ve Nova'sı kapalı mağazada `unsupported_type`.
+     */
+    ask(options: { question: string } & RequestOptions): Promise<void>;
+  };
   /** Panelin seçicisini açar. Varsayılan olarak zaman aşımı yoktur. */
   pickResource(options: PickOptions): Promise<PickResult>;
   /** Panelin dosya yöneticisini açar, seçilen görselin adresini döner. Varsayılan olarak zaman aşımı yoktur. */
@@ -440,6 +447,12 @@ export function createApp(options: AppOptions = {}): App {
       },
       selectPlan(requestOptions = {}) {
         return empty('billing.selectPlan', {}, requestOptions);
+      },
+    },
+
+    nova: {
+      ask({ question, ...rest }) {
+        return empty('nova.ask', { question }, rest);
       },
     },
 
