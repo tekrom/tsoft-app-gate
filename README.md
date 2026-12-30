@@ -261,6 +261,16 @@ Uygulama sayfası varsayılan olarak panelin ortalanmış dar düzenindedir. `fu
 await app.layout.set({ fullWidth: true }).catch(() => {});
 ```
 
+### `nova.ask({ question })`
+
+Paneldeki Nova sohbetini açar ve soruyu giriş kutusuna yazar. Soru **gönderilmez**; kullanıcı isterse değiştirip kendisi gönderir. Kutuda kullanıcının yazdığı bir metin varsa silinmez, soru altına eklenir. `question` en fazla 500 karakterdir; boş ya da daha uzunsa `invalid_payload` döner.
+
+Eski panellerde, modalda ve Nova'nın kapalı olduğu mağazada `unsupported_type` döner; o durumda kendi yardımınızı açın.
+
+```ts
+await app.nova.ask({ question: 'Kargo eşleştirmesini nasıl yaparım?' }).catch(() => openHelp());
+```
+
 ### `request(type, payload, { timeout? })`
 
 Ham istek. Pakette henüz sarmalayıcısı olmayan bir mesaj tipini göndermek için kullanılır.
@@ -339,6 +349,7 @@ Kurallar:
 | `save-bar.hide` | `{}` | `{}` | `unsupported_type` (modalda) |
 | `size.set` | `{ height }` | `{}` | `invalid_payload` |
 | `layout.set` | `{ fullWidth }` | `{}` | `invalid_payload`, `unsupported_type` (modalda ve eski panelde) |
+| `nova.ask` | `{ question }` | `{}` | `invalid_payload`, `unsupported_type` (modalda, Nova kapalıyken ve eski panelde) |
 | `nav.set` | `{ items: [{ label, path }] }` | `{}` | `invalid_payload` |
 | `modal.close` | `{ refresh? }` | `{}` | `unsupported_type` (tam sayfada) |
 | `billing.confirm` | `{ id }` | `{ status }` | `invalid_payload`, `charge_not_found`, `internal_error` |

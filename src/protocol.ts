@@ -69,6 +69,7 @@ export interface RequestPayloads {
   'files.pick': { accept?: PickableFileExtension[] };
   'size.set': { height: number };
   'layout.set': { fullWidth: boolean };
+  'nova.ask': { question: string };
   'nav.set': { items: NavItem[] };
   'modal.close': { refresh?: boolean };
   'billing.confirm': { id: string };
@@ -88,6 +89,7 @@ export interface ResponsePayloads {
   'files.pick': { url: string | null; previewUrl?: string | null; cancelled?: boolean };
   'size.set': Record<string, never>;
   'layout.set': Record<string, never>;
+  'nova.ask': Record<string, never>;
   'nav.set': Record<string, never>;
   'modal.close': Record<string, never>;
   'billing.confirm': { status: ChargeStatus };

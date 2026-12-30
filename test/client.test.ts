@@ -331,6 +331,20 @@ test('claims URL token\'ından okunur, yenilemede güncellenir', async () => {
   app.destroy();
 });
 
+test('nova.ask soruyu panele gönderir; eski panelde unsupported_type ile reddedilir', async () => {
+  const { sent } = setup({ handler: () => ({ ok: true, payload: {} }) });
+  const app = createApp();
+  assert.equal(await app.nova.ask({ question: 'Kargo eşleştirmesini nasıl yaparım?' }), undefined);
+  const message = sent.find((item: any) => (item.message ?? item).type === 'nova.ask') as any;
+  assert.deepEqual((message.message ?? message).payload, { question: 'Kargo eşleştirmesini nasıl yaparım?' });
+  app.destroy();
+
+  setup({ handler: () => ({ ok: false, error: 'unsupported_type' }) });
+  const old = createApp();
+  await assert.rejects(old.nova.ask({ question: 'x' }), (e: any) => e.code === 'unsupported_type');
+  old.destroy();
+});
+
 test('tarayıcı derlemesi TSoftAppGate global\'ini tanımlar', () => {
   const source = readFileSync(new URL('../dist/tsoft-app-gate.min.js', import.meta.url), 'utf8');
   const context: any = { window: {}, TextDecoder, atob, URLSearchParams };
